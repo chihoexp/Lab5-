@@ -1,6 +1,6 @@
 # Отчет по лабораторной работе №5
 **Тема:** LAG
-**Выполнил:** Кочеров, Денисенко. гр. №539  
+**Выполнил:** Кочеров, Денисенко,Зеленцова. гр. №539  
 
 ## Топология
 
@@ -11,7 +11,7 @@
 1. Часть интерфейсов между коммутаторами находится в состоянии err-disabled или notconnect потому, что они ещё не добавлены в EtherChannel/LAG либо на противоположной стороне не настроен совместимый режим агрегации.
 
 2. Po1 и физические Gi0/1–Gi0/2 находятся в состоянии down / not-in-bundle, поэтому канал не готов передавать трафик
-Flags:  D - down        P - in port-channel
+```Flags:  D - down        P - in port-channel
         I - stand-alone s - suspended
         H - Hot-standby (LACP only)
         R - Layer3      S - Layer2
@@ -19,9 +19,7 @@ Flags:  D - down        P - in port-channel
         u - unsuitable for bundling
         w - waiting to be aggregated
         d - default port
-Port-channel
-
-                
+Port-channel                
 Group: 1
                 Port-channels in the group:
                 
@@ -56,11 +54,13 @@ Port-channel1 is up, line protocol is up (connected)
      Received 956 broadcasts, 0 runts, 0 giants, 0 throttles
      0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
      0 watchdog, 0 multicast, 0 pause input
-     0 input packets with dribble condition detected.
+     0 input packets with dribble condition detected. ```
+
+
 
 3. канал сформирован и готов передавать трафик
 
-Summary
+```Summary
 Group  Port-channel  Protocol    Ports
 ------+-------------+-----------+----------------------------------------------
 
@@ -74,15 +74,18 @@ Index   Load   Port     EC state        No of bits
   0     00     Gig0/1   On                 0
   0     00     Gig0/2   On                 0
 Time since last port bundled:    00d:00h:28m:15s    Gig0/2
+```
 
 4. ![LACP](img/image.png)
 5. Не помешает
-Index   Load   Port     EC state        No of bits
+```Index   Load   Port     EC state        No of bits
 ------+------+------+------------------+-----------
   0     00     Fa0/2    Passive            0
   0     00     Fa0/1    Passive            0
 Time since last port bundled:    00d:00h:03m:50s    Fa0/1
-6. Group  Port-channel  Protocol    Ports
+```
+6. 
+``` Group  Port-channel  Protocol    Ports
 ------+-------------+-----------+----------------------------------------------
 
 1      Po1(SU)           -      Gig0/1(P) Gig0/2(P) 
@@ -93,6 +96,8 @@ Index   Load   Port     EC state        No of bits
 ------+------+------+------------------+-----------
   0     00     Fa0/3    Desirable-Sl       0
   0     00     Fa0/4    Desirable-Sl       0
+```
+
 7. interface FastEthernet0/1
  channel-group 2 mode active
 !
@@ -102,7 +107,6 @@ interface FastEthernet0/2
  switchport mode trunk
  switchport nonegotiate
  spanning-tree portfast trunk
-
  interface FastEthernet0/1
  switchport mode trunk
  switchport nonegotiate
